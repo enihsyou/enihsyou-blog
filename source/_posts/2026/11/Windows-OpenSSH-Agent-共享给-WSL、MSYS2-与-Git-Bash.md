@@ -21,12 +21,12 @@ updated: 2026-11-09T21:59:17+08:00
 
 那段时间为了这件事陆续写了几篇日记：
 
-- [2025-08-24](https://obsidian.kokomi.me/Diary/2025-08-24) 使用 Windows OpenSSH agent 统一管理密钥，并通过 `socat + npiperelay` 共享给 WSL2。
-- [2025-08-26](https://obsidian.kokomi.me/Diary/2025-08-26) 将 Windows 的 `.ssh` 目录只读挂载到 WSL2，以共享 SSH 配置。
-- [2025-09-05](https://obsidian.kokomi.me/Diary/2025-09-05) 排查 MSYS2 rsync 与 Windows SSH 的兼容问题，并记录原生 SSH 和 agent 桥接的用法。
-- [2025-09-12](https://obsidian.kokomi.me/Diary/2025-09-12) 探索 MSYS2 共用 Windows agent，以及使用 systemd socket 按连接启动转发进程。
-- [2026-07-01](https://obsidian.kokomi.me/Diary/2026-07-01) 排查 rsync 调用 Windows 版 SSH 导致的错误，改为指定 MSYS2 原生 SSH。
-- [2026-10-31](https://obsidian.kokomi.me/Diary/2026-10-31) 在 Windows 与 WSL 共享 SSH 配置的基础上，为 WSL 单独启用连接复用。
+- [2025-08-24](https://obsidian.kokomi.me/Journal/2025-08-24) 使用 Windows OpenSSH agent 统一管理密钥，并通过 `socat + npiperelay` 共享给 WSL2。
+- [2025-08-26](https://obsidian.kokomi.me/Journal/2025-08-26) 将 Windows 的 `.ssh` 目录只读挂载到 WSL2，以共享 SSH 配置。
+- [2025-09-05](https://obsidian.kokomi.me/Journal/2025-09-05) 排查 MSYS2 rsync 与 Windows SSH 的兼容问题，并记录原生 SSH 和 agent 桥接的用法。
+- [2025-09-12](https://obsidian.kokomi.me/Journal/2025-09-12) 探索 MSYS2 共用 Windows agent，以及使用 systemd socket 按连接启动转发进程。
+- [2026-07-01](https://obsidian.kokomi.me/Journal/2026-07-01) 排查 rsync 调用 Windows 版 SSH 导致的错误，改为指定 MSYS2 原生 SSH。
+- [2026-10-31](https://obsidian.kokomi.me/Journal/2026-10-31) 在 Windows 与 WSL 共享 SSH 配置的基础上，为 WSL 单独启用连接复用。
 
 ## Windows OpenSSH
 
@@ -212,7 +212,7 @@ export SSH_AUTH_SOCK="${SSH_AUTH_SOCK:-${XDG_RUNTIME_DIR%/}/ssh/ssh-agent.sock}"
 
 前面提到的在 Windows 上使用 MSYS2 的 rsync 报错，还有一层来自 Synology。之前遇到普通 SSH 登录正常，但只要远端命令以 `rsync` 开头就提示 `Permission denied`，也出现过 `rsync service is no running (code 43)`。
 
-这个问题和本地选错 SSH 是两件事。我的情况是在 DSM 中开启 rsync 服务后解决的，具体记录在 [2025-09-05 MSYS2 的 rsync 上传到 Synology 报错 | 涼果笔记](https://obsidian.kokomi.me/Diary/2025-09-05)
+这个问题和本地选错 SSH 是两件事。我的情况是在 DSM 中开启 rsync 服务后解决的，具体记录在 [2025-09-05 MSYS2 的 rsync 上传到 Synology 报错 | 涼果笔记](https://obsidian.kokomi.me/Journal/2025-09-05)
 
 当时有个很直接的对照实验，同一台主机执行 `rsync` 失败，改成 `true;rsync` 却能成功：
 

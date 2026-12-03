@@ -51,7 +51,7 @@ admin@192.168.10.1's password: wifi@cmcc
 
 以及下挂设备虽然处于 `192.168.9.0/24` 网段，在没设置静态路由的情况下，但居然能直接访问 `192.168.10.1` 这个地址（锐捷路由的默认管理 IP）。
 
-至于如何定位是这个设备的原因，以及开启 SSH 后如何解决这个问题，可以跳转 [2025-08-12 | 局域网 DHCP 主机名 DNS 解析时灵时不灵 | 涼果笔记](https://obsidian.kokomi.me/Diary/2025-08-12#%E5%B1%80%E5%9F%9F%E7%BD%91-dhcp-%E4%B8%BB%E6%9C%BA%E5%90%8D-dns-%E8%A7%A3%E6%9E%90%E6%97%B6%E7%81%B5%E6%97%B6%E4%B8%8D%E7%81%B5)。
+至于如何定位是这个设备的原因，以及开启 SSH 后如何解决这个问题，可以跳转 [2025-08-12 | 局域网 DHCP 主机名 DNS 解析时灵时不灵 | 涼果笔记](https://obsidian.kokomi.me/Journal/2025-08-12#%E5%B1%80%E5%9F%9F%E7%BD%91-dhcp-%E4%B8%BB%E6%9C%BA%E5%90%8D-dns-%E8%A7%A3%E6%9E%90%E6%97%B6%E7%81%B5%E6%97%B6%E4%B8%8D%E7%81%B5)。
 
 ## 参考信息
 
@@ -115,7 +115,7 @@ Kernel Version:  	4.4.60
 
 {% endnote %}
 
-> 另外如果你的路由器上有开启了 TProxy 的 MerlinClash，并且遇到局域网内跨网段访问不通的问题，可以看看我的解决方案 [2025-08-09 | Merlin Clash 的 TProxy IPTables 影响局域网内跨子网访问 | 涼果笔记](https://obsidian.kokomi.me/Diary/2025-08-09#merlin-clash-%E7%9A%84-tproxy-iptables-%E5%BD%B1%E5%93%8D%E5%B1%80%E5%9F%9F%E7%BD%91%E5%86%85%E8%B7%A8%E5%AD%90%E7%BD%91%E8%AE%BF%E9%97%AE)
+> 另外如果你的路由器上有开启了 TProxy 的 MerlinClash，并且遇到局域网内跨网段访问不通的问题，可以看看我的解决方案 [2025-08-09 | Merlin Clash 的 TProxy IPTables 影响局域网内跨子网访问 | 涼果笔记](https://obsidian.kokomi.me/Journal/2025-08-09#merlin-clash-%E7%9A%84-tproxy-iptables-%E5%BD%B1%E5%93%8D%E5%B1%80%E5%9F%9F%E7%BD%91%E5%86%85%E8%B7%A8%E5%AD%90%E7%BD%91%E8%AE%BF%E9%97%AE)
 
 ### 进入工厂模式开启远程访问
 
@@ -245,7 +245,7 @@ chmod 0600 /etc/dropbear/authorized_keys
 删除阻挡我们登入 SSH / OpenWrt 的防火墙规则，下次重启不用再解锁一遍。
 在 `/etc/config/rg_firewall` 文件中，删除 `dev_no_wan_ping`、`dev_no_8088` 等条目。
 
-原文件都有哪些内容见 [2025-08-12 | 局域网 DHCP 主机名 DNS 解析时灵时不灵 | 涼果笔记](https://obsidian.kokomi.me/Diary/2025-08-12#%E5%B1%80%E5%9F%9F%E7%BD%91-dhcp-%E4%B8%BB%E6%9C%BA%E5%90%8D-dns-%E8%A7%A3%E6%9E%90%E6%97%B6%E7%81%B5%E6%97%B6%E4%B8%8D%E7%81%B5)
+原文件都有哪些内容见 [2025-08-12 | 局域网 DHCP 主机名 DNS 解析时灵时不灵 | 涼果笔记](https://obsidian.kokomi.me/Journal/2025-08-12#%E5%B1%80%E5%9F%9F%E7%BD%91-dhcp-%E4%B8%BB%E6%9C%BA%E5%90%8D-dns-%E8%A7%A3%E6%9E%90%E6%97%B6%E7%81%B5%E6%97%B6%E4%B8%8D%E7%81%B5)
 
 ### 关闭 DNS 劫持
 
